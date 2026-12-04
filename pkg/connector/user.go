@@ -244,6 +244,14 @@ func userName(user *okta.User) (string, string) {
 	return firstName, lastName
 }
 
+// userDisplayName treats a blank profile displayName like a missing one, because Okta can return "" for it.
+func userDisplayName(profile okta.UserProfile, firstName, lastName string) string {
+	if displayName, ok := profile["displayName"].(string); ok && strings.TrimSpace(displayName) != "" {
+		return displayName
+	}
+	return fmt.Sprintf("%s %s", firstName, lastName)
+}
+
 func listUsers(ctx context.Context, client *okta.Client, token *pagination.Token, qp *okta.QueryParams) ([]*okta.User, *responseContext, error) {
 	if qp.Search == "" {
 		qp.Search = "status pr" // ListUsers doesn't get deactivated users by default. this should fetch them all
@@ -299,10 +307,7 @@ func userResource(user *okta.User, skipSecondaryEmails bool) (*v2.Resource, erro
 		resource.WithResourceProfile(oktaProfile),
 	}
 
-	displayName, ok := oktaProfile["displayName"].(string)
-	if !ok {
-		displayName = fmt.Sprintf("%s %s", firstName, lastName)
-	}
+	displayName := userDisplayName(oktaProfile, firstName, lastName)
 
 	if user.Created != nil {
 		resourceOpts = append(resourceOpts, resource.WithResourceCreatedAt(*user.Created))
