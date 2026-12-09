@@ -39,8 +39,24 @@ func TestGroupRoleProvisioningIdempotency(t *testing.T) {
 			},
 			oktaRequestStep{method: http.MethodDelete, path: "/api/v1/groups/" + testGroupID + "/roles/assignment1", statusCode: http.StatusNotFound, body: oktaNotFoundResponse()},
 		)
+		annos, err := roleBuilder(client, nil).Revoke(t.Context(), &v2.Grant{Principal: appGroupPrincipal(), Entitlement: roleAssignedEntitlement()})
+		require.NoError(t, err)
+		require.True(t, annos.Contains(&v2.GrantAlreadyRevoked{}))
+	})
+	t.Run("delete denied", func(t *testing.T) {
+		client := newScriptedOktaClient(t,
+			oktaRequestStep{
+				method: http.MethodGet, path: "/api/v1/groups/" + testGroupID + "/roles",
+				statusCode: http.StatusOK, body: `[{"id":"assignment1","type":"` + testRoleType + `","status":"ACTIVE"}]`,
+			},
+			oktaRequestStep{
+				method: http.MethodDelete, path: "/api/v1/groups/" + testGroupID + "/roles/assignment1",
+				statusCode: http.StatusForbidden, body: `{"errorCode":"E0000006","errorSummary":"You do not have permission to perform the requested action"}`,
+			},
+		)
 		_, err := roleBuilder(client, nil).Revoke(t.Context(), &v2.Grant{Principal: appGroupPrincipal(), Entitlement: roleAssignedEntitlement()})
-		require.Equal(t, codes.NotFound, status.Code(err))
+		require.Equal(t, codes.PermissionDenied, status.Code(err))
+		require.ErrorContains(t, err, "okta-connector: failed to remove role: ")
 	})
 	t.Run("group not found", func(t *testing.T) {
 		client := newScriptedOktaClient(t, oktaRequestStep{
