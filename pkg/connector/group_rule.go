@@ -135,10 +135,6 @@ func (o *groupRuleResourceType) List(
 	_ *v2.ResourceId,
 	attrs sdkResource.SyncOpAttrs,
 ) ([]*v2.Resource, *sdkResource.SyncOpResults, error) {
-	if !o.connector.shouldSyncGroupRules() {
-		return nil, nil, nil
-	}
-
 	token := &attrs.PageToken
 	bag, page, err := parsePageToken(token.Token, &v2.ResourceId{ResourceType: resourceTypeGroupRule.Id})
 	if err != nil {
@@ -493,14 +489,4 @@ func groupRuleMatchGrant(ruleResource *v2.Resource, userID string) *v2.Grant {
 	return sdkGrant.NewGrant(ruleResource, groupRuleMatchEntitlement, principal,
 		sdkGrant.WithAnnotation(&v2.GrantImmutable{}),
 	)
-}
-
-// shouldSyncGroupRules reports whether group rules are synced. group_rule is
-// OptInRequired, so an unfiltered sync skips it; nil opts means capabilities
-// or metadata generation.
-func (o *Okta) shouldSyncGroupRules() bool {
-	if o.opts == nil {
-		return true
-	}
-	return o.opts.SyncFilterIsExplicit() && o.opts.WillSyncResourceType(resourceTypeGroupRule.Id)
 }

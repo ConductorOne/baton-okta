@@ -6,7 +6,6 @@ import (
 	"github.com/conductorone/baton-okta/pkg/okta"
 	v2 "github.com/conductorone/baton-sdk/pb/c1/connector/v2"
 	"github.com/conductorone/baton-sdk/pkg/annotations"
-	"github.com/conductorone/baton-sdk/pkg/cli"
 	"github.com/conductorone/baton-sdk/pkg/pagination"
 	"github.com/stretchr/testify/require"
 )
@@ -157,11 +156,4 @@ func repeatRune(r rune, n int) []rune {
 		rs[i] = r
 	}
 	return rs
-}
-
-func TestShouldSyncGroupRules(t *testing.T) {
-	require.True(t, (&Okta{}).shouldSyncGroupRules(), "nil opts is metadata generation")
-	require.False(t, (&Okta{opts: &cli.ConnectorOpts{}}).shouldSyncGroupRules(), "unfiltered sync skips opt-in type")
-	require.False(t, (&Okta{opts: &cli.ConnectorOpts{SyncResourceTypeIDs: []string{"group"}}}).shouldSyncGroupRules())
-	require.True(t, (&Okta{opts: &cli.ConnectorOpts{SyncResourceTypeIDs: []string{"group", "group-rule"}}}).shouldSyncGroupRules())
 }

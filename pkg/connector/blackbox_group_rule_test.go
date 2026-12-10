@@ -152,14 +152,15 @@ func TestBlackboxGroupRules(t *testing.T) {
 		require.Error(t, err)
 	})
 
-	t.Run("unfiltered sync does not read group rules", func(t *testing.T) {
+	t.Run("lists rules when the connector has no sync filter of its own", func(t *testing.T) {
+		// Self-hosted service mode: C1 applies the sync filter in the syncer and
+		// the connector's opts stay empty, so List must still read rules.
 		f := grFake(t)
 		srv := newServer(t, f, withCLIOpts(&cli.ConnectorOpts{}))
 		resp, err := srv.ListResources(context.Background(), &v2.ResourcesServiceListResourcesRequest{
 			ResourceTypeId: "group-rule", ActiveSyncId: testSyncID,
 		})
 		require.NoError(t, err)
-		require.Empty(t, resp.GetList())
-		require.Empty(t, f.Requests())
+		require.Len(t, resp.GetList(), 2)
 	})
 }
