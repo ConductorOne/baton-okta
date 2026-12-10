@@ -267,7 +267,7 @@ func (o *groupRuleResourceType) Grants(
 				zap.String("group_rule_id", ruleID))
 			return rv, &sdkResource.SyncOpResults{Annotations: annos}, nil
 		case attrs.Session == nil:
-			l.Warn("okta-connectorv2: no session store; not attributing group rule members",
+			l.Debug("okta-connectorv2: no session store; not attributing group rule members",
 				zap.String("group_rule_id", ruleID))
 			return rv, &sdkResource.SyncOpResults{Annotations: annos}, nil
 		}
