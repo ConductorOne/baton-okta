@@ -4,7 +4,7 @@
 
 `baton-okta` is a connector for Okta built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Okta API to sync data about which groups and users have access to applications, groups, and roles within an Okta domain.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -47,20 +47,12 @@ Notes for OAuth setup:
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_API_TOKEN=oktaAPIToken -e BATON_DOMAIN=domain-1234.okta.com public.ecr.aws/conductorone/baton-okta:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
-
-The two images come from different registries, deliberately. Connector images are published
-to **ECR Public** (`public.ecr.aws/conductorone/baton-okta`), which is also what the
-Kubernetes manifests in [`docs/connector.mdx`](docs/connector.mdx) use. The `baton` CLI image
-is published only to **GHCR** (`ghcr.io/conductorone/baton`) — there is no
-`public.ecr.aws/conductorone/baton` repository, so do not "tidy" that second line to match
-the first.
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-okta/cmd/baton-okta@main
 
 BATON_API_TOKEN=oktaAPIToken BATON_DOMAIN=domain-1234.okta.com baton-okta
