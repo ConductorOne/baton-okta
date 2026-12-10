@@ -79,6 +79,7 @@ baton resources
 - Resource-Sets
 - Resourceset-Bindings
 - Devices
+- Group Rules
 - Secrets (Okta API tokens)
 
 By default, `baton-okta` will sync information for inactive applications. You can exclude inactive applications setting the `--sync-inactive-apps` flag to `false`.
@@ -97,6 +98,8 @@ Two things that fallback does *not* do:
 On such an app, every group-scoped user's direct grant is marked immutable, because removing that access means changing group membership rather than the app assignment. Members of the ordinary group still carry their group as a source alongside it; members who came only from the skipped `APP_GROUP` carry no source at all, since the group conferring their access is not in ConductorOne to point at.
 
 Devices are an opt-in resource type: enable the **Device** resource type in the connector's sync configuration to include it. Device sync is read-only; the connector does not manage device-to-user assignments.
+
+Group rules are an opt-in resource type. From C1, enable the **Group Rule** resource type in the connector's sync configuration; on the CLI, an unfiltered sync includes group rules, and `--sync-resource-types` without `group-rule` leaves them out. Each active rule is shown as a member of the groups it assigns. For rules that test group membership by group ID (`isMemberOfGroup` / `isMemberOfAnyGroup`), users who belong to a source group and whom Okta already lists in every target group, less the rule's exclusions, have the rule recorded as a source on those group memberships. Rules on user attributes are not attributed to users. Group rule sync is read-only.
 
 Secrets (Okta API tokens) are an opt-in resource type. From C1, enable the **API Token** resource type in the connector's sync configuration. A full, unfiltered CLI run does not fetch them. To include them on the CLI, add `api-token` to `--sync-resource-types`, or set the deprecated `--sync-secrets`, which is still honored on both paths. They are read-only, and C1 displays them on the Inventory page.
 

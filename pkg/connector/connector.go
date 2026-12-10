@@ -101,6 +101,14 @@ var (
 		Traits:      []v2.ResourceType_Trait{v2.ResourceType_TRAIT_GROUP},
 		Annotations: v1AnnotationsForResourceType("group", false, capabilityPermissions("okta.groups.read", "okta.groups.manage")),
 	}
+	// Opt-in is enforced by C1's sync filter, as for devices: the connector's
+	// own opts carry no filter in service mode, so List must not gate on them.
+	resourceTypeGroupRule = &v2.ResourceType{
+		Id:          "group-rule",
+		DisplayName: "Group Rule",
+		Description: "Okta group rules, which assign matching users to groups.",
+		Annotations: v1AnnotationsForResourceType("group-rule", false, capabilityPermissions("okta.groups.read"), &v2.OptInRequired{}),
+	}
 	resourceTypeApp = &v2.ResourceType{
 		Id:          "app",
 		DisplayName: "App",
@@ -194,6 +202,7 @@ func (o *Okta) ResourceSyncers(ctx context.Context) []connectorbuilder.ResourceS
 		roleBuilder(o.client, o),
 		userBuilder(o),
 		groupBuilder(o),
+		groupRuleBuilder(o),
 		deviceBuilder(o.client),
 	}
 
