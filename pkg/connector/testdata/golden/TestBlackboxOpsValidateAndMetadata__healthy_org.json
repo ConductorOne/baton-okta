@@ -304,7 +304,7 @@
                   "annotations": [
                     {
                       "@type": "type.googleapis.com/c1.connector.v2.V1Identifier",
-                      "id": "group_rule"
+                      "id": "group-rule"
                     },
                     {
                       "@type": "type.googleapis.com/c1.connector.v2.CapabilityPermissions",
@@ -320,7 +320,7 @@
                   ],
                   "description": "Okta group rules, which assign matching users to groups.",
                   "display_name": "Group Rule",
-                  "id": "group_rule"
+                  "id": "group-rule"
                 }
               },
               {

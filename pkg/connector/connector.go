@@ -101,13 +101,13 @@ var (
 		Traits:      []v2.ResourceType_Trait{v2.ResourceType_TRAIT_GROUP},
 		Annotations: v1AnnotationsForResourceType("group", false, capabilityPermissions("okta.groups.read", "okta.groups.manage")),
 	}
-	// Group rules are opt-in: they add one rule read per rule to every sync and
-	// attach rule sources to group membership grants through expansion.
+	// Group rules are opt-in: syncing them lists the members of each rule's
+	// groups, and attaches rule sources to group membership grants.
 	resourceTypeGroupRule = &v2.ResourceType{
-		Id:          "group_rule",
+		Id:          "group-rule",
 		DisplayName: "Group Rule",
 		Description: "Okta group rules, which assign matching users to groups.",
-		Annotations: v1AnnotationsForResourceType("group_rule", false, capabilityPermissions("okta.groups.read"), &v2.OptInRequired{}),
+		Annotations: v1AnnotationsForResourceType("group-rule", false, capabilityPermissions("okta.groups.read"), &v2.OptInRequired{}),
 	}
 	resourceTypeApp = &v2.ResourceType{
 		Id:          "app",

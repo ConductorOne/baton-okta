@@ -264,7 +264,10 @@ func (c *Client) ListGroupRules(ctx context.Context, qp *QueryParams) ([]*GroupR
 	return out, resp, nil
 }
 
-// GetGroupRule reads GET /api/v1/groups/rules/{ruleId}.
+// GetGroupRule reads GET /api/v1/groups/rules/{ruleId}. Okta answers 404
+// (E0000007) only when no rule has that ID, as when it was deleted after being
+// listed; a token without okta.groups.read gets 403 (E0000006) instead, so a
+// 404 is safe to read as "rule gone".
 func (c *Client) GetGroupRule(ctx context.Context, ruleID string) (*GroupRule, *Response, error) {
 	var out *GroupRule
 	resp, err := c.get(ctx, fmt.Sprintf("/api/v1/groups/rules/%v", PathEscape(ruleID)), nil, &out)
