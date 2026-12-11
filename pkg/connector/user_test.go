@@ -1057,3 +1057,49 @@ func TestCreateAccountDuplicateLogin(t *testing.T) {
 		}
 	})
 }
+
+func TestUserResource_DisplayName(t *testing.T) {
+	tests := []struct {
+		name    string
+		profile okta.UserProfile
+		want    string
+	}{
+		{
+			name:    "uses profile displayName",
+			profile: okta.UserProfile{"firstName": "Ada", "lastName": "Lovelace", "displayName": "Countess Lovelace"},
+			want:    "Countess Lovelace",
+		},
+		{
+			name:    "empty displayName falls back to first and last name",
+			profile: okta.UserProfile{"firstName": "Ada", "lastName": "Lovelace", "displayName": ""},
+			want:    "Ada Lovelace",
+		},
+		{
+			name:    "whitespace displayName falls back to first and last name",
+			profile: okta.UserProfile{"firstName": "Ada", "lastName": "Lovelace", "displayName": "  "},
+			want:    "Ada Lovelace",
+		},
+		{
+			name:    "null displayName falls back to first and last name",
+			profile: okta.UserProfile{"firstName": "Ada", "lastName": "Lovelace", "displayName": nil},
+			want:    "Ada Lovelace",
+		},
+		{
+			name:    "missing displayName falls back to first and last name",
+			profile: okta.UserProfile{"firstName": "Ada", "lastName": "Lovelace"},
+			want:    "Ada Lovelace",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			profile := tt.profile
+			got, err := userResource(&okta.User{Id: "00u1abc", Status: userStatusActive, Profile: &profile}, false)
+			if err != nil {
+				t.Fatalf("userResource returned error: %v", err)
+			}
+			if got.DisplayName != tt.want {
+				t.Errorf("DisplayName = %q, want %q", got.DisplayName, tt.want)
+			}
+		})
+	}
+}
