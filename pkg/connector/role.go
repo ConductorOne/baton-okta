@@ -129,6 +129,8 @@ func (o *roleResourceType) Entitlements(
 			Id: V1RoleEntitlementID(role.Type),
 		}),
 		sdkEntitlement.WithGrantableTo(resourceTypeUser, resourceTypeGroup),
+		// Only standard roles map to duties; custom roles get no annotation.
+		sdkEntitlement.WithDuties(dutyMappingsForRole(resource.Id.GetResource())...),
 	)
 	rv = append(rv, en)
 
