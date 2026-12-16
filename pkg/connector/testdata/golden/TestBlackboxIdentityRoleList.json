@@ -227,6 +227,43 @@
               {
                 "@type": "type.googleapis.com/c1.connector.v2.V1Identifier",
                 "id": "role:SUPER_ADMIN"
+              },
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.DutyMappingsAnnotation",
+                "mappings": [
+                  {
+                    "duty_id": "admin_role.assign",
+                    "precision": "DUTY_MAPPING_PRECISION_EXACT"
+                  },
+                  {
+                    "duty_id": "audit_log.configure",
+                    "precision": "DUTY_MAPPING_PRECISION_EXACT"
+                  },
+                  {
+                    "duty_id": "user_account.create",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  },
+                  {
+                    "duty_id": "user_credential.reset",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  },
+                  {
+                    "duty_id": "group_membership.change",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  },
+                  {
+                    "duty_id": "user_access.assign",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  },
+                  {
+                    "duty_id": "security_policy.change",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  },
+                  {
+                    "duty_id": "app_integration.change",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  }
+                ]
               }
             ],
             "description": "Has the Super Administrator role in Okta",
@@ -321,6 +358,26 @@
               {
                 "@type": "type.googleapis.com/c1.connector.v2.V1Identifier",
                 "id": "role:USER_ADMIN"
+              },
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.DutyMappingsAnnotation",
+                "mappings": [
+                  {
+                    "description": "Applies only to the groups this role is targeted at, and never to groups holding an admin role; role targets are not read.",
+                    "duty_id": "user_account.create",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  },
+                  {
+                    "description": "Applies only to the groups this role is targeted at, and never to groups holding an admin role; role targets are not read.",
+                    "duty_id": "user_credential.reset",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  },
+                  {
+                    "description": "Applies only to the groups this role is targeted at, and never to groups holding an admin role; role targets are not read.",
+                    "duty_id": "group_membership.change",
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
+                  }
+                ]
               }
             ],
             "description": "Has the Group Administrator role in Okta",
