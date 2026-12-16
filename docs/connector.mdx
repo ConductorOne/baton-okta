@@ -45,6 +45,10 @@ The standard roles **Workflows Administrator**, **Access Certifications Administ
 </Note>
 
 <Note>
+The connector maps selected standard admin roles to duties. It does not sync app or group targets for those role assignments. Treat duty-based Findings as potential conflicts, not as proof that both duties apply to the same Okta app or group. App Admin's staged user imports do not count as creating a sign-in-capable account.
+</Note>
+
+<Note>
 Synced groups expose their source type on the resource profile as **`type`**. Today, Okta defines three values:
 
 - **`OKTA_GROUP`** — a group created and managed natively in Okta.

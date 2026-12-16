@@ -365,17 +365,17 @@
                   {
                     "description": "Applies only to the groups this role is targeted at, and never to groups holding an admin role; role targets are not read.",
                     "duty_id": "user_account.create",
-                    "precision": "DUTY_MAPPING_PRECISION_EXACT"
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
                   },
                   {
                     "description": "Applies only to the groups this role is targeted at, and never to groups holding an admin role; role targets are not read.",
                     "duty_id": "user_credential.reset",
-                    "precision": "DUTY_MAPPING_PRECISION_EXACT"
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
                   },
                   {
                     "description": "Applies only to the groups this role is targeted at, and never to groups holding an admin role; role targets are not read.",
                     "duty_id": "group_membership.change",
-                    "precision": "DUTY_MAPPING_PRECISION_EXACT"
+                    "precision": "DUTY_MAPPING_PRECISION_INCLUSIVE"
                   }
                 ]
               }

@@ -61,9 +61,9 @@ var roleDutyMappings = map[string][]roleDutyMapping{
 		{dutyUserAccessAssign, true, "Applies only to adding users to groups that are assigned to apps; this role cannot assign apps directly."},
 	},
 	"USER_ADMIN": { // Group Administrator
-		{dutyUserAccountCreate, false, condGroupTargets},
-		{dutyUserSecretReset, false, condGroupTargets},
-		{dutyGroupMembershipEdit, false, condGroupTargets},
+		{dutyUserAccountCreate, true, condGroupTargets},
+		{dutyUserSecretReset, true, condGroupTargets},
+		{dutyGroupMembershipEdit, true, condGroupTargets},
 	},
 	"GROUP_MEMBERSHIP_ADMIN": {
 		{dutyGroupMembershipEdit, false, "Applies only to the groups this role is targeted at, when it is targeted; role targets are not read."},
@@ -72,14 +72,14 @@ var roleDutyMappings = map[string][]roleDutyMapping{
 		{dutyUserSecretReset, false, condGroupTargets},
 	},
 	"APP_ADMIN": {
-		{dutyAppIntegrationChange, false, condAppTargets},
-		{dutyUserAccessAssign, false, condAppTargets},
+		// App import creates staged users, not accounts that can sign in.
+		{dutyAppIntegrationChange, true, condAppTargets},
+		{dutyUserAccessAssign, true, condAppTargets},
 		{dutySecurityPolicyChange, true, "Applies only to app sign-on policies of the apps this role is targeted at; role targets are not read."},
-		{dutyUserAccountCreate, true, "Applies only to staged users created through an app import, for the apps this role is targeted at; role targets are not read."},
 	},
 	"API_ACCESS_MANAGEMENT_ADMIN": {
-		{dutyAppIntegrationChange, false, ""},
-		{dutyUserAccessAssign, false, "Applies only to OIDC apps."},
+		{dutyAppIntegrationChange, true, ""},
+		{dutyUserAccessAssign, true, "Applies only to OIDC apps."},
 	},
 }
 

@@ -118,3 +118,27 @@ func TestRoleEntitlements_SpecificMappings(t *testing.T) {
 	ms = dutiesOf(t, roleEntitlements(t, "ORG_ADMIN", "")[0])
 	require.Empty(t, ms[0].GetDescription(), "unscoped role: unconditional")
 }
+
+func TestRoleEntitlements_BroadRoleDutiesAreInclusive(t *testing.T) {
+	for _, tt := range []struct {
+		role string
+		ids  []string
+	}{
+		{"USER_ADMIN", []string{"user_account.create", "user_credential.reset", "group_membership.change"}},
+		{"APP_ADMIN", []string{"app_integration.change", "user_access.assign", "security_policy.change"}},
+		{"API_ACCESS_MANAGEMENT_ADMIN", []string{"app_integration.change", "user_access.assign"}},
+	} {
+		t.Run(tt.role, func(t *testing.T) {
+			ents := roleEntitlements(t, tt.role, "")
+			require.Len(t, ents, 1)
+			mappings := dutiesOf(t, ents[0])
+			var ids []string
+			for _, m := range mappings {
+				ids = append(ids, m.GetDutyId())
+				require.Equal(t, v2.DutyMappingPrecision_DUTY_MAPPING_PRECISION_INCLUSIVE, m.GetPrecision(), m.GetDutyId())
+			}
+			// App Admin's staged imports must not add user_account.create.
+			require.ElementsMatch(t, tt.ids, ids)
+		})
+	}
+}
