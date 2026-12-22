@@ -207,6 +207,41 @@
     },
     {
       "resourceType": {
+        "id": "group-rule",
+        "displayName": "Group Rule",
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.V1Identifier",
+            "id": "group-rule"
+          },
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.CapabilityPermissions",
+            "permissions": [
+              {
+                "permission": "okta.groups.read"
+              }
+            ]
+          },
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.OptInRequired"
+          }
+        ],
+        "description": "Okta group rules, which assign matching users to groups."
+      },
+      "capabilities": [
+        "CAPABILITY_SYNC"
+      ],
+      "permissions": {
+        "permissions": [
+          {
+            "permission": "okta.groups.read"
+          }
+        ]
+      },
+      "optInRequired": true
+    },
+    {
+      "resourceType": {
         "id": "resource-set",
         "displayName": "Resource Set",
         "annotations": [

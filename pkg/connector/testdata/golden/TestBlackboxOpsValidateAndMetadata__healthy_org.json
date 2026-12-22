@@ -290,6 +290,41 @@
               },
               {
                 "capabilities": [
+                  "CAPABILITY_SYNC"
+                ],
+                "opt_in_required": true,
+                "permissions": {
+                  "permissions": [
+                    {
+                      "permission": "okta.groups.read"
+                    }
+                  ]
+                },
+                "resource_type": {
+                  "annotations": [
+                    {
+                      "@type": "type.googleapis.com/c1.connector.v2.V1Identifier",
+                      "id": "group-rule"
+                    },
+                    {
+                      "@type": "type.googleapis.com/c1.connector.v2.CapabilityPermissions",
+                      "permissions": [
+                        {
+                          "permission": "okta.groups.read"
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "type.googleapis.com/c1.connector.v2.OptInRequired"
+                    }
+                  ],
+                  "description": "Okta group rules, which assign matching users to groups.",
+                  "display_name": "Group Rule",
+                  "id": "group-rule"
+                }
+              },
+              {
+                "capabilities": [
                   "CAPABILITY_SYNC",
                   "CAPABILITY_TARGETED_SYNC",
                   "CAPABILITY_PROVISION"
