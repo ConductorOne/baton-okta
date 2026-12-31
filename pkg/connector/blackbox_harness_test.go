@@ -430,16 +430,15 @@ func (s *memSessions) Get(ctx context.Context, key string, opt ...sessions.Sessi
 func (s *memSessions) GetMany(ctx context.Context, keys []string, opt ...sessions.SessionStoreOption) (map[string][]byte, []string, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	// Missing keys are left out of the result. The second return is for keys
+	// the store did not get to (callers retry them), which this store never has.
 	out := map[string][]byte{}
-	var missing []string
 	for _, k := range keys {
 		if v, ok := s.m[bagKey(ctx, k, opt)]; ok {
 			out[k] = v
-		} else {
-			missing = append(missing, k)
 		}
 	}
-	return out, missing, nil
+	return out, nil, nil
 }
 
 func (s *memSessions) Set(ctx context.Context, key string, value []byte, opt ...sessions.SessionStoreOption) error {

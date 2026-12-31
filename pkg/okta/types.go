@@ -66,6 +66,54 @@ type GroupProfile struct {
 	Name        string `json:"name"`
 }
 
+// GroupRule is a group rule: users matching Conditions are assigned to the
+// groups in Actions.
+// https://developer.okta.com/docs/api/openapi/okta-management/management/tag/GroupRule/
+type GroupRule struct {
+	Actions     *GroupRuleActions    `json:"actions,omitempty"`
+	Conditions  *GroupRuleConditions `json:"conditions,omitempty"`
+	Created     *time.Time           `json:"created,omitempty"`
+	Id          string               `json:"id,omitempty"`
+	LastUpdated *time.Time           `json:"lastUpdated,omitempty"`
+	Name        string               `json:"name,omitempty"`
+	// Status is ACTIVE, INACTIVE or INVALID.
+	Status string `json:"status,omitempty"`
+	Type   string `json:"type,omitempty"`
+}
+
+// GroupRuleActions holds what a rule does to the users it matches.
+type GroupRuleActions struct {
+	AssignUserToGroups *GroupRuleGroupAssignment `json:"assignUserToGroups,omitempty"`
+}
+
+// GroupRuleGroupAssignment lists the groups a rule assigns matching users to.
+type GroupRuleGroupAssignment struct {
+	GroupIDs []string `json:"groupIds,omitempty"`
+}
+
+// GroupRuleConditions holds a rule's match expression and exclusions.
+type GroupRuleConditions struct {
+	Expression *GroupRuleExpression       `json:"expression,omitempty"`
+	People     *GroupRulePeopleConditions `json:"people,omitempty"`
+}
+
+// GroupRuleExpression is an Okta Expression Language expression.
+type GroupRuleExpression struct {
+	Type  string `json:"type,omitempty"`
+	Value string `json:"value,omitempty"`
+}
+
+// GroupRulePeopleConditions lists the users and groups a rule never matches.
+type GroupRulePeopleConditions struct {
+	Groups *GroupRuleIDExclusions `json:"groups,omitempty"`
+	Users  *GroupRuleIDExclusions `json:"users,omitempty"`
+}
+
+// GroupRuleIDExclusions is a list of excluded IDs.
+type GroupRuleIDExclusions struct {
+	Exclude []string `json:"exclude,omitempty"`
+}
+
 // Role is an admin role assignment.
 // https://developer.okta.com/docs/api/openapi/okta-management/management/tag/RoleAssignment/
 type Role struct {

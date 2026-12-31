@@ -1,0 +1,510 @@
+{
+  "requests": [
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/rules",
+      "query": {
+        "limit": [
+          "200"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/rules",
+      "query": {
+        "after": [
+          "cursor1"
+        ],
+        "limit": [
+          "200"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/00gCONTRACTORS00005/users",
+      "query": {
+        "limit": [
+          "3"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/00gENG0000000000001/users",
+      "query": {
+        "limit": [
+          "3"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/00gENG0000000000001/users",
+      "query": {
+        "after": [
+          "cursor1"
+        ],
+        "limit": [
+          "3"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/00gSRE0000000000002/users",
+      "query": {
+        "limit": [
+          "3"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/00gVPN0000000000003/users",
+      "query": {
+        "limit": [
+          "3"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/00gVPN0000000000003/users",
+      "query": {
+        "after": [
+          "cursor1"
+        ],
+        "limit": [
+          "3"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/00gWIKI000000000004/users",
+      "query": {
+        "limit": [
+          "3"
+        ]
+      }
+    },
+    {
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "SSWS test-api-token-0123456789"
+      },
+      "method": "GET",
+      "path": "/api/v1/groups/00gWIKI000000000004/users",
+      "query": {
+        "after": [
+          "cursor1"
+        ],
+        "limit": [
+          "3"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "name": "ListResources group-rule page 1",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "list": [
+          {
+            "description": "Okta group rule (active): isMemberOfAnyGroup(\"00gENG0000000000001\",\"00gSRE0000000000002\")",
+            "display_name": "Engineering access",
+            "id": {
+              "resource": "0prENGACCESS0000001",
+              "resource_type": "group-rule"
+            }
+          },
+          {
+            "description": "Okta group rule (active): user.department==\"Support\"",
+            "display_name": "Support gets Wiki",
+            "id": {
+              "resource": "0prDEPTWIKI00000002",
+              "resource_type": "group-rule"
+            }
+          }
+        ],
+        "next_page_token": "{\"states\":null,\"current_state\":{\"token\":\"cursor1\",\"type\":\"group-rule\"}}"
+      }
+    },
+    {
+      "name": "ListResources group-rule page 2",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "list": [
+          {
+            "description": "Okta group rule (inactive): isMemberOfGroup(\"00gENG0000000000001\")",
+            "display_name": "Old rule",
+            "id": {
+              "resource": "0prOLDRULE000000003",
+              "resource_type": "group-rule"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListEntitlements group-rule/0prENGACCESS0000001 page 1",
+      "response": {
+        "list": [
+          {
+            "description": "Matched by the Engineering access group rule in Okta",
+            "display_name": "Engineering access Rule Match",
+            "id": "group-rule:0prENGACCESS0000001:member",
+            "purpose": "PURPOSE_VALUE_ASSIGNMENT",
+            "resource": {
+              "description": "Okta group rule (active): isMemberOfAnyGroup(\"00gENG0000000000001\",\"00gSRE0000000000002\")",
+              "display_name": "Engineering access",
+              "id": {
+                "resource": "0prENGACCESS0000001",
+                "resource_type": "group-rule"
+              }
+            },
+            "slug": "member"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prENGACCESS0000001 page 1",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "list": [
+          {
+            "annotations": [
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.GrantExpandable",
+                "entitlement_ids": [
+                  "group-rule:0prENGACCESS0000001:member"
+                ],
+                "resource_type_ids": [
+                  "user"
+                ],
+                "shallow": true
+              },
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.GrantImmutable"
+              }
+            ],
+            "entitlement": {
+              "id": "group:00gVPN0000000000003:member",
+              "resource": {
+                "id": {
+                  "resource": "00gVPN0000000000003",
+                  "resource_type": "group"
+                }
+              }
+            },
+            "id": "group:00gVPN0000000000003:member:group-rule:0prENGACCESS0000001",
+            "principal": {
+              "id": {
+                "resource": "0prENGACCESS0000001",
+                "resource_type": "group-rule"
+              }
+            }
+          },
+          {
+            "annotations": [
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.GrantExpandable",
+                "entitlement_ids": [
+                  "group-rule:0prENGACCESS0000001:member"
+                ],
+                "resource_type_ids": [
+                  "user"
+                ],
+                "shallow": true
+              },
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.GrantImmutable"
+              }
+            ],
+            "entitlement": {
+              "id": "group:00gWIKI000000000004:member",
+              "resource": {
+                "id": {
+                  "resource": "00gWIKI000000000004",
+                  "resource_type": "group"
+                }
+              }
+            },
+            "id": "group:00gWIKI000000000004:member:group-rule:0prENGACCESS0000001",
+            "principal": {
+              "id": {
+                "resource": "0prENGACCESS0000001",
+                "resource_type": "group-rule"
+              }
+            }
+          }
+        ],
+        "next_page_token": "{\"states\":[{\"type\":\"target-1\",\"id\":\"00gWIKI000000000004\"},{\"type\":\"target-0\",\"id\":\"00gVPN0000000000003\"},{\"type\":\"source\",\"id\":\"00gSRE0000000000002\"}],\"current_state\":{\"type\":\"source\",\"id\":\"00gENG0000000000001\"}}"
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prENGACCESS0000001 page 2",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "next_page_token": "{\"states\":[{\"type\":\"target-1\",\"id\":\"00gWIKI000000000004\"},{\"type\":\"target-0\",\"id\":\"00gVPN0000000000003\"},{\"type\":\"source\",\"id\":\"00gSRE0000000000002\"}],\"current_state\":{\"token\":\"cursor1\",\"type\":\"source\",\"id\":\"00gENG0000000000001\"}}"
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prENGACCESS0000001 page 3",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "next_page_token": "{\"states\":[{\"type\":\"target-1\",\"id\":\"00gWIKI000000000004\"},{\"type\":\"target-0\",\"id\":\"00gVPN0000000000003\"}],\"current_state\":{\"type\":\"source\",\"id\":\"00gSRE0000000000002\"}}"
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prENGACCESS0000001 page 4",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "next_page_token": "{\"states\":[{\"type\":\"target-1\",\"id\":\"00gWIKI000000000004\"}],\"current_state\":{\"type\":\"target-0\",\"id\":\"00gVPN0000000000003\"}}"
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prENGACCESS0000001 page 5",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "next_page_token": "{\"states\":[{\"type\":\"target-1\",\"id\":\"00gWIKI000000000004\"}],\"current_state\":{\"token\":\"cursor1\",\"type\":\"target-0\",\"id\":\"00gVPN0000000000003\"}}"
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prENGACCESS0000001 page 6",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "next_page_token": "{\"states\":[],\"current_state\":{\"type\":\"target-1\",\"id\":\"00gWIKI000000000004\"}}"
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prENGACCESS0000001 page 7",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ],
+        "list": [
+          {
+            "annotations": [
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.GrantImmutable"
+              }
+            ],
+            "entitlement": {
+              "id": "group-rule:0prENGACCESS0000001:member",
+              "resource": {
+                "description": "Okta group rule (active): isMemberOfAnyGroup(\"00gENG0000000000001\",\"00gSRE0000000000002\")",
+                "display_name": "Engineering access",
+                "id": {
+                  "resource": "0prENGACCESS0000001",
+                  "resource_type": "group-rule"
+                }
+              }
+            },
+            "id": "group-rule:0prENGACCESS0000001:member:user:00uALICE",
+            "principal": {
+              "id": {
+                "resource": "00uALICE",
+                "resource_type": "user"
+              }
+            }
+          },
+          {
+            "annotations": [
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.GrantImmutable"
+              }
+            ],
+            "entitlement": {
+              "id": "group-rule:0prENGACCESS0000001:member",
+              "resource": {
+                "description": "Okta group rule (active): isMemberOfAnyGroup(\"00gENG0000000000001\",\"00gSRE0000000000002\")",
+                "display_name": "Engineering access",
+                "id": {
+                  "resource": "0prENGACCESS0000001",
+                  "resource_type": "group-rule"
+                }
+              }
+            },
+            "id": "group-rule:0prENGACCESS0000001:member:user:00uCAROL",
+            "principal": {
+              "id": {
+                "resource": "00uCAROL",
+                "resource_type": "user"
+              }
+            }
+          }
+        ],
+        "next_page_token": "{\"states\":[],\"current_state\":{\"token\":\"cursor1\",\"type\":\"target-1\",\"id\":\"00gWIKI000000000004\"}}"
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prENGACCESS0000001 page 8",
+      "response": {
+        "annotations": [
+          {
+            "@type": "type.googleapis.com/c1.connector.v2.RateLimitDescription",
+            "limit": "600",
+            "remaining": "599",
+            "reset_at": "2026-01-01T00:00:00Z",
+            "status": "STATUS_OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prDEPTWIKI00000002 page 1",
+      "response": {
+        "list": [
+          {
+            "annotations": [
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.GrantExpandable",
+                "entitlement_ids": [
+                  "group-rule:0prDEPTWIKI00000002:member"
+                ],
+                "resource_type_ids": [
+                  "user"
+                ],
+                "shallow": true
+              },
+              {
+                "@type": "type.googleapis.com/c1.connector.v2.GrantImmutable"
+              }
+            ],
+            "entitlement": {
+              "id": "group:00gWIKI000000000004:member",
+              "resource": {
+                "id": {
+                  "resource": "00gWIKI000000000004",
+                  "resource_type": "group"
+                }
+              }
+            },
+            "id": "group:00gWIKI000000000004:member:group-rule:0prDEPTWIKI00000002",
+            "principal": {
+              "id": {
+                "resource": "0prDEPTWIKI00000002",
+                "resource_type": "group-rule"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ListGrants group-rule/0prOLDRULE000000003 page 1",
+      "response": {}
+    }
+  ]
+}
